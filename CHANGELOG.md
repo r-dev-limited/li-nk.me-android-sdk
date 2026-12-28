@@ -2,6 +2,24 @@
 
 All notable changes to the LinkMe Android SDK.
 
+## 0.3.0 - 2026-12-28
+
+- Expose runtime-discoverable wrapper lifecycle protocol V1 with owner/generation guards, idempotent control replay and scoped read/listener frames.
+- Invalidate pending work when advertising consent changes; direct native lifecycle/identity changes withdraw wrapper ownership.
+
+- Add a configurable 15-second total request deadline, bounded workers/queue, cancellation and disposal. Capture app credentials/identity/device policy before work and invalidate old results across app/identity changes.
+- Deliver all payload callbacks on main, including initial-link reads. Preserve listener order, isolate listener exceptions and make removal independent/idempotent for duplicate subscriptions.
+- Share one bounded Play Install Referrer lookup across routing and consented attribution in native apps and wrappers. Drop device matching on missing or rejected referrals. Keep the host’s launch classification in memory when consent is pending.
+- Add JVM cancellation/referrer/concurrency faults and API 35 runtime tests using the public Context/Intent adapter and owned loopback HTTP.
+
+- Preserve optional `navigationAllowed` and suppress routing callbacks/browser launches when false. Accept campaign-only inferred receipts without exposing a CID or private route.
+
+- Preserve additive claim ID, method, confidence, attribution status, payload contract version, and claim policy version in routing payloads.
+
+- Upgrade Kotlin and the Compose compiler to 2.3.21 and migrate JVM targets to the compilerOptions DSL.
+- Upgrade AndroidX annotations to 1.11.0, activity-compose to 1.13.0, Compose BOM to 2026.06.01, AndroidX JUnit to 1.3.0, and Espresso to 3.7.0.
+- Keep AGP 8.13.2, compile SDK 36, and core-ktx 1.18.0; newer Compose and Core artifacts require AGP 9.1 and compile SDK 37.
+
 ## 0.2.14
 
 - Replaces hand-written JSON parsing with structured JSON and adds parser regression tests.

@@ -5,3 +5,6 @@
 -keep public class me.link.sdk.** {
     public protected *;
 }
+
+# Flutter and React Native capability check on older applications.
+-keep class me.link.sdk.LinkMeInstall { public static *; }
